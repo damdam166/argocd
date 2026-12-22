@@ -56,11 +56,12 @@ and a defined `kubeconfig` file.
 argocd admin initial-password -n argocd
 ```
 
-5. Apply the argocd bootstrap manifest file.
+5. Apply the argocd bootstrap manifest file, and the appsets.
 
 ```bash
 cd argocd/
 kubectl apply -k bootstrap/
+kubectl apply -k appsets/
 ```
 
 After that, any modification in this repo will be pulled by the ArgoCD agent.
