@@ -60,7 +60,7 @@ argocd admin initial-password -n argocd
 
 ```bash
 cd argocd/
-kubectl apply -k infrastructure/base/argocd/
+kubectl apply -k bootstrap/
 ```
 
 After that, any modification in this repo will be pulled by the ArgoCD agent.
