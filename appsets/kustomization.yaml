@@ -1,0 +1,7 @@
+apiVersion: kustomize.kubernetes.config.io/v1beta1
+kind: Kustomization
+resources:
+  - app-of-apps.yaml
+  - dev-appset.yaml
+  - staging-appset.yaml
+  - prod-appset.yaml
