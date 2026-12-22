@@ -6,6 +6,7 @@ resources:
 patchesStrategicMerge:
   - patch-replicas.yaml
   - patch-config.yaml
+  - patch-ip-pool.yaml
 
 commonLabels:
   environment: staging
