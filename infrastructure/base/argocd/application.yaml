@@ -6,9 +6,9 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://gitea.server.local.c4pt41nr3x.xyz/gitops/argocd
+    repoURL: https://gitea.server.local.c4pt41nr3x.xyz/gitops/argocd.git
     targetRevision: main
-    path: /
+    path: infrastructure/base/argocd/
   destination:
     server: https://kubernetes.default.svc
     namespace: argocd
