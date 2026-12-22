@@ -4,9 +4,7 @@ resources:
   - ../../base
 
 patchesStrategicMerge:
-  - patch-replicas.yaml
-  - patch-config.yaml
-  - patch-ip-pool.yaml
+  - cilium/patch-ip-pool.yaml
 
 commonLabels:
   environment: dev

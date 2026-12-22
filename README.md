@@ -4,8 +4,8 @@ This repository implements GitOps practices for managing Kubernetes clusters usi
 
 ### Why ArgoCD
 
-I already worked with Flux in my past.
-I wanted to try something new.
+I already worked with Flux in the past.
+I wanted to try something new, just by curiosity.
 
 And, of course, Jenkins sucks, because is written in Java, 
 and because is based on a "Push model".
@@ -15,8 +15,7 @@ and because is based on a "Push model".
 ```
 .
 ├── applications/          # Application manifests (per-cluster)
-├── infrastructure/        # Cluster-wide infrastructure (namespaces, RBAC, etc.)
-├── gitops/                # Optional: cluster resources or GitOps tooling
+├── infrastructure/        # Bootstrap infrastructure (namespaces, RBAC, etc.)
 ├── README.md
 └── .gitignore
 ```
@@ -68,11 +67,11 @@ and a defined `kubeconfig` file.
 argocd admin initial-password -n argocd
 ```
 
-5. Apply the `application.yaml` file.
+5. Apply the argocd bootstrap manifest file.
 
 ```bash
 cd argocd/
-kubectl apply -f applications/argocd-main/application.yaml
+kubectl apply -k infrastructure/base/argocd/
 ```
 
 After that, any modification in this repo will be pulled by the ArgoCD agent.
