@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://gitea.server.local.c4pt41nr3x.xyz/gitops/argocd.git
+    repoURL: https://gitea.server.local.c4pt41nr3x.xyz/gitops/argocd
     targetRevision: main
     path: infrastructure/base/argocd/
   destination:
