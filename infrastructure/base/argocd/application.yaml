@@ -8,7 +8,7 @@ spec:
   source:
     repoURL: https://gitea.server.local.c4pt41nr3x.xyz/gitops/argocd
     targetRevision: main
-    path: infrastructure/base/argocd/
+    path: /
   destination:
     server: https://kubernetes.default.svc
     namespace: argocd
