@@ -107,6 +107,7 @@ podman run --rm -v .:/workspace --workdir /workspace -it datree test
 - https://www.youtube.com/watch?v=MeU5_k9ssrs
 - https://www.youtube.com/watch?v=a7dw_LffcbE
 - https://www.youtube.com/watch?v=Yb3_4PZX0B0
+- https://octopus.com/blog/how-to-structure-your-argo-cd-repositories-using-application-sets
 - And the doc of course
 
 ### EOF
