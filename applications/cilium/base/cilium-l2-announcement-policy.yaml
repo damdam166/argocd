@@ -1,0 +1,8 @@
+apiVersion: cilium.io/v2alpha2
+kind: CiliumL2AnnouncementPolicy
+metadata:
+  name: l2-announcement
+spec:
+  interfaces:
+    - eth0
+  loadBalancerIPs: true

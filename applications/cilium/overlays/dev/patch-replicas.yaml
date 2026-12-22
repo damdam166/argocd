@@ -1,0 +1,3 @@
+# Example: scale replicas for dev environment
+# This is illustrative; Cilium CRDs above may not support replicas.
+# Replace with actual resources you patch per environment.

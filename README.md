@@ -2,6 +2,14 @@
 
 This repository implements GitOps practices for managing Kubernetes clusters using Argo CD.
 
+### Why ArgoCD
+
+I already worked with Flux in my past.
+I wanted to try something new.
+
+And, of course, Jenkins sucks, because is written in Java, 
+and because is based on a "Push model".
+
 ## Repository Structure
 
 ```
@@ -13,33 +21,93 @@ This repository implements GitOps practices for managing Kubernetes clusters usi
 └── .gitignore
 ```
 
-## Getting Started
+## Installing ArgoCD for the first time
 
-1. **Install Argo CD** in your cluster (if not already installed)
-2. **Add this repository** as a Git source in Argo CD
-3. **Sync applications** to deploy your workloads
-4. **Commit changes** to Git to trigger syncs (GitOps principle)
+Just following 
+[***the DOC***](https://argo-cd.readthedocs.io/en/stable/getting_started/).
 
-## Key Principles Applied
+1. Ensure first to retrieve the `kubeconfig` file from terraform.
 
-- **Declarative**: All desired state is defined in Git
-- **Version Control**: Git is the single source of truth
-- **Automated Sync**: Argo CD continuously syncs cluster state to match Git
-- **Separation of Concerns**: Cluster infrastructure vs. application manifests
+2. Install ArgoCD in the cluster.
 
-## Directory Structure
+```bash
+kubectl create namespace argocd
 
-### applications/
-- Contains application manifests for workloads (Deployments, Services, etc.)
-- Organized by cluster or environment (e.g., `argocd-main`, `prod`, `dev`)
+kubectl apply -n argocd --server-side --force-conflicts \
+    -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+```
 
-### infrastructure/
-- Cluster-wide resources (namespaces, RBAC, CRDs)
-- Cluster configuration (e.g., `cluster-config.yaml`)
+3. Access the WebUI.
 
-### gitops/
-- Optional: tools or scripts for GitOps operations
+My setup in my homelab is made of VLans and some firewall rules
+are just blocking any clever port forwarding.
 
-## Example Application Manifest
+That's why I prefer using a LoadBalancer service here, 
+in order to get a static IP address and port.
+So it requires a well configured load balancing, see the 
+[https://gitea.server.local.c4pt41nr3x.xyz/gitops/terraform](https://gitea.server.local.c4pt41nr3x.xyz/gitops/terraform)
+repository for that.
 
-See `applications/argocd-main` for a sample Argo CD application manifest.
+```bash
+kubectl patch svc argocd-server -n argocd \
+    -p '{"spec": {"type": "LoadBalancer"}}'
+
+# Wait like 10seconds.
+kubectl get svc argocd-server -n argocd \
+    -o=jsonpath='{.status.loadBalancer.ingress[0].ip}'
+```
+
+4. Get the admin default password (optional, a true hacker never uses webUI 
+(this time im joking btw)).
+
+You will need the 
+[***argocd cli tool***](https://argo-cd.readthedocs.io/en/stable/cli_installation/),
+and a defined `kubeconfig` file.
+
+```bash
+argocd admin initial-password -n argocd
+```
+
+5. Apply the `application.yaml` file.
+
+```bash
+cd argocd/
+kubectl apply -f applications/argocd-main/application.yaml
+```
+
+After that, any modification in this repo will be pulled by the ArgoCD agent.
+
+After those steps, everything will be finally managed "as code" by using
+some 
+[***Kustomize***](https://kustomize.io/)
+and
+[***Helm***](https://helm.sh/docs/topics/charts/)
+configuration files defined right here in this same repo.
+
+## Verify the files
+
+Imagine if something would be able to test if a kubernetes yaml file 
+is correct or not.
+It exists, and is called https://hub.datree.io/
+
+1. Install the CLI tool:
+
+```bash
+podman pull docker.io/datree/datree
+```
+
+2. Use the CLI tool:
+
+```bash
+podman run --rm -v .:/workspace --workdir /workspace -it datree test
+```
+
+## Sources
+
+- https://www.jonashietala.se/blog/2026/07/23/gitops_with_argocd/
+- https://www.youtube.com/watch?v=MeU5_k9ssrs
+- https://www.youtube.com/watch?v=a7dw_LffcbE
+- https://www.youtube.com/watch?v=Yb3_4PZX0B0
+- And the doc of course
+
+### EOF
