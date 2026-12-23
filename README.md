@@ -1,12 +1,14 @@
 # Argo CD GitOps Repository for Kubernetes Cluster
 
 This repository implements GitOps practices for managing Kubernetes clusters using Argo CD.
-It is only related to the services that I host.
-For the management part of my cluster, I chose Flux.
+It is only related to the services that I host in my homelab.
 
 ### Why ArgoCD
 
-Jenkins sucks, because it is written in Java, 
+I already worked on a Flux2 based cluster in the past, and
+wanted to try something new.
+
+And of course, Jenkins sucks, because it is written in Java, 
 and because it is based on a "Push model".
 
 ## Installing ArgoCD for the first time
