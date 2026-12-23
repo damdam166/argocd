@@ -4,3 +4,6 @@ resources:
   - cilium/
   - rbac/
   - monitoring/
+
+commonLabels:
+  environment: infrastructure
