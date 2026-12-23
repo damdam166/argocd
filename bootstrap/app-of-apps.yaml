@@ -14,7 +14,7 @@ spec:
       - path: appsets/*.yaml
   template:
     metadata:
-      name: '{{.path.basename}}'
+      name: '{{(regexReplaceAll "\\.yaml$" .path.basename "")}}'
     spec:
       # The project the application belongs to.
       project: default
@@ -28,7 +28,7 @@ spec:
       # Destination cluster and namespace to deploy the application
       destination:
         server: https://kubernetes.default.svc
-        namespace: '{{.path.basename}}'
+        namespace: '{{(regexReplaceAll "\\.yaml$" .path.basename "")}}'
 
       syncPolicy:
         automated:
