@@ -11,7 +11,7 @@ spec:
       repoURL: https://gitea.server.local.c4pt41nr3x.xyz/gitops/argocd.git
       revision: HEAD
       directories:
-      - path: ../appsets/*.yaml
+      - path: appsets/*.yaml
   template:
     metadata:
       name: '{{(regexReplaceAll "\\.yaml$" .path.basename "")}}'
