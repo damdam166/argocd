@@ -23,7 +23,7 @@ spec:
       source:
         repoURL: https://gitea.server.local.c4pt41nr3x.xyz/gitops/argocd.git
         targetRevision: HEAD
-        path: '{{.path.path}}'
+        path: 'infrastructure'
 
       # Destination cluster and namespace to deploy the application
       destination:
