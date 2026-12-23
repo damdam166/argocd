@@ -61,6 +61,10 @@ argocd admin initial-password -n argocd
 ```bash
 cd argocd/
 kubectl apply -k bootstrap/
+
+# In fact, you actually just need to apply the `application.yaml` file,
+# but there are more words to type, just basic laziness XD.
+kubectl apply -f bootstrap/application.yaml
 ```
 
 After that, any modification in this repo will be pulled by the ArgoCD agent.
