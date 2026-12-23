@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: ApplicationSet
 metadata:
-  name: my-staging-appset
+  name: staging-appset
   namespace: argocd
 spec:
   goTemplate: true
