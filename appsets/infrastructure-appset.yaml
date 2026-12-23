@@ -11,7 +11,7 @@ spec:
       repoURL: https://gitea.server.local.c4pt41nr3x.xyz/gitops/argocd.git
       revision: HEAD
       directories:
-      - path: infrastructure/
+      - path: infrastructure/*
   template:
     metadata:
       name: 'infrastructure-{{.path.basename}}'
