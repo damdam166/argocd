@@ -23,12 +23,12 @@ spec:
       source:
         repoURL: https://gitea.server.local.c4pt41nr3x.xyz/gitops/argocd.git
         targetRevision: HEAD
-        path: 'infrastructure'
+        path: '{{.path.path}}'
 
       # Destination cluster and namespace to deploy the application
       destination:
         server: https://kubernetes.default.svc
-        namespace: 'infrastructure'
+        namespace: 'infrastructure-{{.path.basename}}'
 
       syncPolicy:
         automated:
