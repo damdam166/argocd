@@ -14,7 +14,7 @@ spec:
       - path: infrastructure/
   template:
     metadata:
-      name: 'infrastructure'
+      name: 'infrastructure-{{.path.basename}}'
     spec:
       # The project the application belongs to.
       project: default
