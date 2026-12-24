@@ -11,7 +11,7 @@ spec:
       targetRevision: "34.2.0"
       helm:
         releaseName: traefik
-        valuesFiles:
+        valueFiles:
           - $values/traefik-values.yaml
 
     - repoURL: https://gitea.server.local.c4pt41nr3x.xyz/gitops/argocd.git
