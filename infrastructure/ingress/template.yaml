@@ -149,7 +149,6 @@ metadata:
   annotations:
 spec:
   type: LoadBalancer
-  LoadBalancerIP: 10.20.1.20
   selector:
     app.kubernetes.io/name: traefik
     app.kubernetes.io/instance: traefik-infrastructure-traefik
@@ -176,6 +175,7 @@ metadata:
     app.kubernetes.io/managed-by: Helm
   annotations:
 spec:
+  revisionHistoryLimit: 10
   selector:
     matchLabels:
       app.kubernetes.io/name: traefik
@@ -200,7 +200,7 @@ spec:
       terminationGracePeriodSeconds: 60
       hostNetwork: false
       containers:
-      - image: docker.io/traefik/traefik:3.8.3
+      - image: docker.io/traefik/traefik:v3.8.3
         imagePullPolicy: IfNotPresent
         name: traefik
         resources:
@@ -212,7 +212,7 @@ spec:
         readinessProbe:
           httpGet:
             path: /ping
-            port: 8080
+            port: 30000
             scheme: HTTP
           failureThreshold: 1
           initialDelaySeconds: 2
@@ -222,7 +222,7 @@ spec:
         livenessProbe:
           httpGet:
             path: /ping
-            port: 8080
+            port: 30000
             scheme: HTTP
           failureThreshold: 3
           initialDelaySeconds: 2
@@ -238,10 +238,10 @@ spec:
           containerPort: 8080
           protocol: "TCP"
         - name: "web"
-          containerPort: 8000
+          containerPort: 80
           protocol: "TCP"
         - name: "websecure"
-          containerPort: 8443
+          containerPort: 443
           protocol: "TCP"
         securityContext:
           allowPrivilegeEscalation: false
@@ -259,8 +259,8 @@ spec:
           - "--global.sendanonymoususage"
           - "--entryPoints.metrics.address=:9100/tcp"
           - "--entryPoints.traefik.address=:8080/tcp"
-          - "--entryPoints.web.address=:8000/tcp"
-          - "--entryPoints.websecure.address=:8443/tcp"
+          - "--entryPoints.web.address=:80/tcp"
+          - "--entryPoints.websecure.address=:443/tcp"
           - "--api.dashboard=true"
           - "--ping=true"
           - "--metrics.prometheus=true"
@@ -317,6 +317,7 @@ spec:
     apiVersion: apps/v1
     kind: Deployment
     name: traefik
+  minReplicas: 1
   maxReplicas: 2
   metrics:
     - resource:
