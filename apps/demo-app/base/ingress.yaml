@@ -9,5 +9,5 @@ spec:
   - match: Host(`demo-nginx.prod.c4pt41nr3x.xyz`)
     kind: Rule
     services:
-    - name: nginx
+    - name: demo-nginx
       port: 80
