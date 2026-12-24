@@ -21,6 +21,12 @@ autoscaling:
         type: Utilization
         averageUtilization: 80
 
+service:
+  enabled: true
+  type: LoadBalancer
+  spec:
+    loadBalancerIP: "10.20.1.20"
+
 ingressRoute:
   dashboard:
     enabled: true
