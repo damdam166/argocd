@@ -1,3 +1,5 @@
+# This file needs to be used to regenerate the `template.yaml` file.
+
 deployment:
   replicas: null
 resources:
@@ -24,7 +26,8 @@ ingressRoute:
 service:
   type: LoadBalancer
   port: 80
-  LoadBalancerIP: "10.20.1.20"
+  spec:
+    LoadBalancerIP: "10.20.1.20"
 
 ports:
   web:

@@ -11,7 +11,7 @@ spec:
     path: infrastructure/ingress/traefik
     helm:
       valueFiles:
-        - ../traefik-values.yaml
+        - ../template.yaml
 
   destination:
     server: https://kubernetes.default.svc
