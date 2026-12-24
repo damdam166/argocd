@@ -33,6 +33,12 @@ ports:
   websecure:
     port: 443
 
+ingressRoute:
+  dashboard:
+    enabled: true
+    entryPoints: [web, websecure]
+    matchRule: Host(`traefik.prod.c4pt41nr3x.xyz`)
+
 log:
   level: INFO
 accessLog:
