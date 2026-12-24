@@ -5,8 +5,9 @@ image:
   tag: "2.10"
 
 service:
-  type: ClusterIP
+  type: LoadBalancer
   port: 80
+  loadBalancerIP: "10.20.1.20"
 
 ports:
   web:
