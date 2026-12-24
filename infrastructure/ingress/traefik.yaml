@@ -15,7 +15,7 @@ spec:
           - $values/traefik-values.yaml
 
     - repoURL: https://gitea.server.local.c4pt41nr3x.xyz/gitops/argocd.git
-      targetRevision: HEAD
+      targetRevision: main
       path: infrastructure/ingress/values
       ref: values
   destination:
