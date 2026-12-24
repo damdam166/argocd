@@ -9,9 +9,9 @@ spec:
     repoURL: https://gitea.server.local.c4pt41nr3x.xyz/gitops/argocd.git
     targetRevision: HEAD
     path: infrastructure/ingress/traefik
-    # helm:
-    #   valueFiles:
-    #     - ../traefik-values.yaml
+    helm:
+      valueFiles:
+        - ../traefik-values.yaml
 
   destination:
     server: https://kubernetes.default.svc

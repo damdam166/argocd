@@ -1,7 +1,3 @@
-image:
-  repository: traefik/traefik
-  tag: v3.3.2
-
 deployment:
   replicas: null
 resources:
