@@ -27,8 +27,9 @@ ingressRoute:
 ports:
   traefik:
     port: 8443
-    exposedPort: 8443
     protocol: TCP
+    expose:
+      default: true
   web:
     redirections:
       entryPoint:
