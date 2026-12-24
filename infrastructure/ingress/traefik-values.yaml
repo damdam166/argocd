@@ -7,7 +7,9 @@ image:
 service:
   type: LoadBalancer
   port: 80
-  loadBalancerIP: "10.20.1.20"
+  externalTrafficPolicy: Local
+  annotations:
+    service.beta.kubernetes.io/cilium/loadbalancer-ip: "10.20.1.20"
 
 ports:
   web:
