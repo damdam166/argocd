@@ -16,7 +16,7 @@ spec:
 
     - repoURL: https://gitea.server.local.c4pt41nr3x.xyz/gitops/argocd.git
       targetRevision: HEAD
-      path: infrastructure/ingress
+      path: infrastructure/ingress/values
       ref: values
   destination:
     server: https://kubernetes.default.svc
