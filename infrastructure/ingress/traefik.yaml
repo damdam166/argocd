@@ -11,10 +11,8 @@ spec:
     targetRevision: main
     helm:
       releaseName: traefik
-      values: |
-        service:
-          spec:
-            loadBalancerIP: "10.20.1.20"
+      valueFiles:
+        - ../values.yaml
   destination:
     server: https://kubernetes.default.svc
     namespace: infrastructure-traefik
