@@ -76,7 +76,7 @@ ports:
     port: 8080
     protocol: TCP
     expose:
-      default: false
+      default: true
 
 metrics:
   prometheus:
