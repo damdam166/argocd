@@ -1,6 +1,6 @@
 image:
   repository: traefik/traefik
-  tag: v3.0
+  tag: v34.2.0
 
 deployment:
   replicas: null
@@ -9,7 +9,6 @@ resources:
     cpu: "100m"
     memory: "50Mi"
   limits:
-    cpu: "300m"
     memory: "150Mi"
 autoscaling:
   enabled: true
