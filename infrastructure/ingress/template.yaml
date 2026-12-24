@@ -200,7 +200,7 @@ spec:
       terminationGracePeriodSeconds: 60
       hostNetwork: false
       containers:
-      - image: docker.io/traefik:v3.3.2
+      - image: docker.io/traefik/traefik:3.8.3
         imagePullPolicy: IfNotPresent
         name: traefik
         resources:

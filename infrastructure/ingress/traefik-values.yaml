@@ -1,4 +1,7 @@
 # This file needs to be used to regenerate the `template.yaml` file.
+image:
+  repository: traefik/traefik
+  tag: 3.8.3
 
 deployment:
   replicas: null
