@@ -5,13 +5,19 @@ metadata:
   namespace: argocd
 spec:
   project: default
-  source:
-    repoURL: https://gitea.server.local.c4pt41nr3x.xyz/gitops/argocd.git
-    targetRevision: HEAD
-    path: infrastructure/ingress/traefik
-    helm:
-      valueFiles:
-        - ../traefik-values.yaml   # relative to chart path infrastructure/ingress/traefik → infrastructure/ingress/traefik-values.yaml
+  sources:
+    - repoURL: https://traefik.github.io/charts
+      chart: traefik
+      targetRevision: "34.2.0"
+      helm:
+        releaseName: traefik
+        valuesFiles:
+          - $values/traefik-values.yaml
+
+    - repoURL: https://gitea.server.local.c4pt41nr3x.xyz/gitops/argocd.git
+      targetRevision: HEAD
+      path: infrastructure/ingress
+      ref: values
   destination:
     server: https://kubernetes.default.svc
     namespace: infrastructure-traefik
