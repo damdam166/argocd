@@ -12,7 +12,7 @@ spec:
     helm:
       releaseName: traefik
       valueFiles:
-        - infrastructure/ingress/traefik-values.yaml
+        - traefik-values.yaml
   destination:
     server: https://kubernetes.default.svc
     namespace: infrastructure-traefik
