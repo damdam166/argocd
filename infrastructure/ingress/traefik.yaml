@@ -11,7 +11,7 @@ spec:
     targetRevision: "34.2.0"
     helm:
       releaseName: traefik
-      valuesFiles:
+      valueFiles:
         - infrastructure/ingress/traefik-values.yaml
   destination:
     server: https://kubernetes.default.svc
