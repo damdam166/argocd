@@ -20,15 +20,22 @@ service:
   spec:
     loadBalancerIP: "10.20.1.20"
 
-api:
-  dashboard: true
-
 ingressRoute:
   dashboard:
     enabled: true
     matchRule: Host(`traefik.prod.c4pt41nr3x.xyz`)
     entryPoints:
-      - websecure
+      - web
+
+providers:
+  kubernetesGateway:
+    enabled: true
+
+gateway:
+  listeners:
+    web:
+      namespacePolicy:
+        from: All
 
 ports:
   web:
