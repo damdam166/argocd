@@ -11,8 +11,7 @@ spec:
     path: infrastructure/ingress/traefik
     helm:
       valueFiles:
-        - ../traefik-values.yaml
-
+        - ../traefik-values.yaml   # relative to chart path infrastructure/ingress/traefik → infrastructure/ingress/traefik-values.yaml
   destination:
     server: https://kubernetes.default.svc
     namespace: infrastructure-traefik
