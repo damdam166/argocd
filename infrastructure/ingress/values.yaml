@@ -40,13 +40,6 @@ ingressRoute:
     entryPoints: [web, websecure]
     matchRule: Host(`traefik.prod.c4pt41nr3x.xyz`)
 
-servers:
-  http:
-    tls:
-      aliasHeadersStrategy: delete
-
-safeNaming: true
-
 tls:
   minVersion: "TLS1.3"
   curvePreferences:
