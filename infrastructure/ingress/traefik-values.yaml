@@ -32,6 +32,12 @@ service:
   spec:
     LoadBalancerIP: "10.20.1.20"
 
+service:
+  type: LoadBalancer
+  port: 80
+  spec:
+    LoadBalancerIP: "10.20.1.20"
+
 ports:
   web:
     redirections:
