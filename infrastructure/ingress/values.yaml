@@ -20,6 +20,9 @@ service:
   spec:
     loadBalancerIP: "10.20.1.20"
 
+api:
+  dashboard: true
+
 ingressRoute:
   dashboard:
     enabled: true
