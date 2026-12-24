@@ -8,7 +8,7 @@ spec:
   source:
     repoURL: https://gitea.server.local.c4pt41nr3x.xyz/gitops/argocd.git
     path: infrastructure/ingress/traefik
-    targetRevision: "34.2.0"
+    targetRevision: main
     helm:
       releaseName: traefik
       # valueFiles:
