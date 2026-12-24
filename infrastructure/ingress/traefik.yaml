@@ -15,7 +15,7 @@ spec:
         - infrastructure/ingress/traefik-values.yaml
   destination:
     server: https://kubernetes.default.svc
-    namespace: traefik
+    namespace: infrastructure-traefik
   syncPolicy:
     automated:
       prune: true
