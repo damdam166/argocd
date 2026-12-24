@@ -27,15 +27,31 @@ ingressRoute:
     entryPoints:
       - web
 
+ingressClass:
+  enabled: false
+
+# Enable Gateway API Provider & Disables the KubernetesIngress provider
+# Providers tell Traefik where to find routing configuration.
 providers:
+  kubernetesIngress:
+    enabled: false
   kubernetesGateway:
     enabled: true
 
+## Gateway Listeners
 gateway:
   listeners:
-    web:
+    web:           # HTTP listener that matches entryPoint `web`
+      port: 80
+      protocol: HTTP
       namespacePolicy:
-        from: "All"
+        from: All
+
+    websecure:         # HTTPS listener that matches entryPoint `websecure`
+      port: 443
+      protocol: HTTPS  # TLS terminates inside Traefik
+      namespacePolicy:
+        from: All
 
 ports:
   web:
