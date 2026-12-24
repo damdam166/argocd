@@ -28,7 +28,7 @@ ingressRoute:
 
 service:
   type: LoadBalancer
-  port: 80
+  port: 8080
   spec:
     LoadBalancerIP: "10.20.1.20"
 
