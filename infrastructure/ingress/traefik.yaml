@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: traefik
+  name: infrastructure-traefik
   namespace: argocd
 spec:
   project: default
@@ -15,7 +15,7 @@ spec:
         - ../values.yaml
   destination:
     server: https://kubernetes.default.svc
-    namespace: traefik
+    namespace: infrastructure-traefik
   syncPolicy:
     automated:
       prune: true
