@@ -11,7 +11,7 @@ spec:
     targetRevision: main
     helm:
       releaseName: traefik
-      valueFiles: |
+      values: |
         service:
           spec:
             loadBalancerIP: "10.20.1.20"
