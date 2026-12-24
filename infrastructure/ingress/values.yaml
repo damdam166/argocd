@@ -37,7 +37,7 @@ ports:
 ingressRoute:
   dashboard:
     enabled: true
-    entryPoints: [web]
+    entryPoints: [websecure]
     matchRule: Host(`traefik.prod.c4pt41nr3x.xyz`)
 
 tls:
