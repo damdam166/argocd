@@ -1,19 +1,37 @@
-# This file needs to be used to regenerate the `template.yaml` file.
+# Default values for Traefik
 image:
   repository: traefik/traefik
-  tag: 3.8.3
+  tag: v3.8.3
 
 deployment:
-  replicas: null
+  enabled: true
+  kind: Deployment
+  replicas: 1
+  revisionHistoryLimit: 10
+  terminationGracePeriodSeconds: 60
+  minReadySeconds: 0
+  healthchecksPort: 30000
+  healthchecksScheme: HTTP
+  readinessPath: /ping
+  livenessPath: /ping
+  annotations: {}
+  labels: {}
+  podAnnotations: {}
+  additionalContainers: []
+  additionalVolumes: []
+  initContainers: []
+
 resources:
   requests:
     cpu: "100m"
     memory: "50Mi"
   limits:
     memory: "150Mi"
+
 autoscaling:
   enabled: true
   maxReplicas: 2
+  minReplicas: 1
   metrics:
   - type: Resource
     resource:
@@ -25,26 +43,40 @@ autoscaling:
 ingressRoute:
   dashboard:
     enabled: true
+    entryPoints: ["traefik"]
+    matchRule: "PathPrefix(`/dashboard`) || PathPrefix(`/api`)"
+    services:
+      - name: api@internal
+        kind: TraefikService
+    middlewares: []
+    annotations: {}
+  # Additional ingressRoute configs can go here
 
 service:
   type: LoadBalancer
-  port: 8080
-  spec:
-    LoadBalancerIP: "10.20.1.20"
-
-service:
-  type: LoadBalancer
-  port: 80
-  spec:
-    LoadBalancerIP: "10.20.1.20"
+  loadBalancerIP: "10.20.1.20"
 
 ports:
   web:
+    port: 80
+    exposedPort: 80
+    protocol: TCP
+    expose:
+      default: true
     redirections:
       entryPoint:
         to: websecure
         scheme: https
         permanent: true
+  websecure:
+    port: 443
+    exposedPort: 443
+    protocol: TCP
+  traefik:
+    port: 8080
+    protocol: TCP
+    expose:
+      default: false
 
 metrics:
   prometheus:
@@ -82,3 +114,9 @@ metrics:
             summary: "Traefik Down"
             description: "{{ $labels.pod }} on {{ $labels.nodename }} is down"
 
+providers:
+  kubernetesCRD:
+    defaulting: enabled
+    insecure: enabled
+  kubernetesIngress:
+    enabled: true

@@ -6,8 +6,6 @@ Using Traefik, alongside Cilium as a CNI.
 
 1. Modify the config in the `traefik-values.yaml` file.
 
-2. Regenerate the template values.
-
 3. Commit and push the changes.
 
 ## Regerenate the template values
