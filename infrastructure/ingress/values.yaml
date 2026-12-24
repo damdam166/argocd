@@ -23,6 +23,9 @@ service:
 ingressRoute:
   dashboard:
     enabled: true
+    matchRule: Host(`traefik.prod.c4pt41nr3x.xyz`)
+    entryPoints:
+      - websecure
 
 ports:
   web:
@@ -31,3 +34,13 @@ ports:
         to: websecure
         scheme: https
         permanent: true
+
+log:
+  level: INFO
+accessLog:
+  enabled: true
+
+metrics:
+  prometheus:
+    enabled: true
+
