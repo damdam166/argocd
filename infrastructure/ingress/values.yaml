@@ -38,14 +38,3 @@ ports:
         to: websecure
         scheme: https
         permanent: true
-
-metrics:
-  prometheus:
-    service:
-      enabled: true
-    disableAPICheck: true
-    serviceMonitor:
-      enabled: true
-      jobLabel: traefik
-      interval: 30s
-      honorLabels: true
