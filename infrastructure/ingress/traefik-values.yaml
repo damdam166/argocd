@@ -1,4 +1,3 @@
-# Default values for Traefik
 image:
   repository: traefik/traefik
   tag: v3.8.3
@@ -14,12 +13,6 @@ deployment:
   healthchecksScheme: HTTP
   readinessPath: /ping
   livenessPath: /ping
-  annotations: {}
-  labels: {}
-  podAnnotations: {}
-  additionalContainers: []
-  additionalVolumes: []
-  initContainers: []
 
 resources:
   requests:
@@ -32,13 +25,6 @@ autoscaling:
   enabled: true
   maxReplicas: 2
   minReplicas: 1
-  metrics:
-  - type: Resource
-    resource:
-      name: cpu
-      target:
-        type: Utilization
-        averageUtilization: 80
 
 ingressRoute:
   dashboard:
@@ -49,14 +35,19 @@ ingressRoute:
       - name: api@internal
         kind: TraefikService
     middlewares: []
-    annotations: {}
-  # Additional ingressRoute configs can go here
 
 service:
   type: LoadBalancer
-  loadBalancerIP: "10.20.1.20"
+  spec:
+    loadBalancerIP: "10.20.1.20"
 
 ports:
+  traefik:
+    port: 8080
+    exposedPort: 8080
+    protocol: TCP
+    expose:
+      default: true
   web:
     port: 80
     exposedPort: 80
@@ -72,11 +63,8 @@ ports:
     port: 443
     exposedPort: 443
     protocol: TCP
-  traefik:
-    port: 8080
-    protocol: TCP
     expose:
-      default: true
+      default: false
 
 metrics:
   prometheus:
