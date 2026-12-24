@@ -58,6 +58,9 @@ ports:
           scheme: https
           permanent: true
 
+  websecure:
+    port: 443
+
 log:
   level: INFO
 accessLog:
