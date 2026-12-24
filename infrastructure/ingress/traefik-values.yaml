@@ -1,9 +1,5 @@
 replicaCount: 1
 
-image:
-  repository: traefik
-  tag: "2.10"
-
 service:
   type: LoadBalancer
   port: 80
