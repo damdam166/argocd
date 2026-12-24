@@ -13,13 +13,6 @@ resources:
 autoscaling:
   enabled: true
   maxReplicas: 2
-  metrics:
-  - type: Resource
-    resource:
-      name: cpu
-      target:
-        type: Utilization
-        averageUtilization: 80
 
 service:
   enabled: true
