@@ -1,6 +1,6 @@
 image:
   repository: traefik
-  tag: 3.8.3
+  tag: 3.3.6
 
 deployment:
   replicas: null
