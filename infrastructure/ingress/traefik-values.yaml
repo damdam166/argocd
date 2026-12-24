@@ -1,7 +1,14 @@
 replicaCount: 1
+
 image:
   repository: traefik
   tag: "2.10"
+
 service:
   type: ClusterIP
   port: 80
+
+ports:
+  web:
+    redirectTo:
+      port: websecure
